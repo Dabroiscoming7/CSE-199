@@ -1,5 +1,6 @@
 -- @ScriptType: Script
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
 
 local requestPlaceTower = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestPlaceTower")
 local towerTemplates = ReplicatedStorage:WaitForChild("Towers")
@@ -75,7 +76,7 @@ requestPlaceTower.OnServerEvent:Connect(function(player, towerName, position)
 	local tower = template:Clone()
 	tower:SetAttribute("OwnerUserId", player.UserId)
 	
-	if towerName == "BasicTower" then
+	if towerUpgrades[towerName] then
 		tower:SetAttribute("UpgradeLevel", 1)
 	end
 	
