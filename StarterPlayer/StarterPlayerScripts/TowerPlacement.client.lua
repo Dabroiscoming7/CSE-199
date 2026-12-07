@@ -89,7 +89,8 @@ local function updatePanel()
 	local config = selectedTower:FindFirstChild("Configuration")
 	local damage = config and config:FindFirstChild("Damage")
 	local range = config and config:FindFirstChild("Range")
-	if not level or not damage or not range then
+	local fireRate = config and config:FindFirstChild("Firerate")
+	if not level or not damage or not range or not fireRate then
 		closePanel()
 		return
 	end
@@ -103,6 +104,7 @@ local function updatePanel()
 	infoLabel.Text = "Basic Tower - level " .. level
 		.. "\nDamage: " .. damage.Value
 		.. " | Range: " .. range.Value
+		.. "\nFire rate: " .. string.format("%.2f", fireRate.Value) .. "s"
 		.. "\n" .. nextText
 	
 	upgradeButton.Text = upgrade and "Upgrade" or "Max level"
@@ -126,8 +128,9 @@ local function selectPlacedTower()
 	local config = tower:FindFirstChild("Configuration")
 	local damage = config and config:FindFirstChild("Damage")
 	local range = config and config:FindFirstChild("Range")
-	if not damage or not range then
-		warn("BasicTower is missing Damage or Range")
+	local fireRate = config and config:FindFirstChild("fireRate")
+	if not damage or not range or not fireRate then
+		warn("BasicTower is missing Damage, Range, or fireRate")
 		return
 	end
 	
@@ -137,6 +140,7 @@ local function selectPlacedTower()
 	table.insert(connections, tower:GetAttributeChangedSignal("UpgradeLevel"):Connect(updatePanel))
 	table.insert(connections, damage:GetPropertyChangedSignal("Value"):Connect(updatePanel))
 	table.insert(connections, range:GetPropertyChangedSignal("Value"):Connect(updatePanel))
+	table.insert(connections, fireRate:GetPropertyChangedSignal("Value"):Connect(updatePanel))
 	table.insert(connections, tower.AncestryChanged:Connect(function()
 		if tower.Parent ~= placedTowers then
 			closePanel()
