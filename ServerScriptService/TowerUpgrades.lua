@@ -3,20 +3,20 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local requestUpgrade = ReplicatedStorage:WaitForChild("Remotes")
 	:WaitForChild("RequestUpgradeTower")
-local upgrades = require(ReplicatedStorage:WaitForChild("BasicTowerUpgrades"))
+local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
 local placedTowers = workspace:WaitForChild("PlacedTowers")
 
 requestUpgrade.OnServerEvent:Connect(function(player, tower)
 	if typeof(tower) ~= "Instance"
 		or not tower:IsA("Model")
 		or tower.Parent ~= placedTowers
-		or tower.Name ~= "BasicTower"
+		or not rawget(towerUpgrades, tower.Name)
 		or tower:GetAttribute("OwnerUserId") ~= player.UserId then
 		return
 	end
 	
 	local level = tower:GetAttribute("UpgradeLevel")
-	local upgrade = upgrades[level]
+	local upgrade = towerUpgrades[tower.Name][level]
 	if not upgrade then
 		return
 	end
@@ -26,7 +26,7 @@ requestUpgrade.OnServerEvent:Connect(function(player, tower)
 	local config = tower:FindFirstChild("Configuration")
 	local damage = config and config:FindFirstChild("Damage")
 	local range = config and config:FindFirstChild("Range")
-	local fireRate = config and config:FindFirstChild("firerate")
+	local fireRate = config and config:FindFirstChild("Firerate")
 	
 	if not cash or not cash:IsA("IntValue")
 		or not damage or not damage:IsA("NumberValue")
