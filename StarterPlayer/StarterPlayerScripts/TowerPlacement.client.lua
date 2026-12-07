@@ -56,7 +56,7 @@ local function selectTower(name)
 	heightOffset = ghost:GetPivot().Position.Y - bottomY
 end
 
-local upgrades = require(ReplicatedStorage:WaitForChild("BasicTowerUpgrades"))
+local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
 local requestUpgrade = ReplicatedStorage:WaitForChild("Remotes")
 	:WaitForChild("RequestUpgradeTower")
 local placedTowers = workspace:WaitForChild("PlacedTowers")
@@ -95,13 +95,13 @@ local function updatePanel()
 		return
 	end
 	
-	local upgrade = upgrades[level]
+	local upgrade = towerUpgrades[selectedTower.Name][level]
 	local nextText = "Maximum level"
 	if upgrade then
 		nextText = "Next: " .. upgrade.Cost .. " cash"
 	end
 	
-	infoLabel.Text = "Basic Tower - level " .. level
+	infoLabel.Text = selectedTower.Name .. " - level " .. level
 		.. "\nDamage: " .. damage.Value
 		.. " | Range: " .. range.Value
 		.. "\nFire rate: " .. string.format("%.2f", fireRate.Value) .. "s"
@@ -120,7 +120,7 @@ local function selectPlacedTower()
 	
 	closePanel()
 	
-	if not tower or tower.Name ~= "BasicTower"
+	if not tower or not rawget(towerUpgrades, tower.Name)
 		or tower:GetAttribute("OwnerUserId") ~= player.UserId then
 		return
 	end
@@ -128,7 +128,7 @@ local function selectPlacedTower()
 	local config = tower:FindFirstChild("Configuration")
 	local damage = config and config:FindFirstChild("Damage")
 	local range = config and config:FindFirstChild("Range")
-	local fireRate = config and config:FindFirstChild("fireRate")
+	local fireRate = config and config:FindFirstChild("Firerate")
 	if not damage or not range or not fireRate then
 		warn("BasicTower is missing Damage, Range, or fireRate")
 		return
