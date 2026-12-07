@@ -26,10 +26,12 @@ requestUpgrade.OnServerEvent:Connect(function(player, tower)
 	local config = tower:FindFirstChild("Configuration")
 	local damage = config and config:FindFirstChild("Damage")
 	local range = config and config:FindFirstChild("Range")
+	local fireRate = config and config:FindFirstChild("firerate")
 	
 	if not cash or not cash:IsA("IntValue")
 		or not damage or not damage:IsA("NumberValue")
-		or not range or not range:IsA("NumberValue") then
+		or not range or not range:IsA("NumberValue")
+		or not fireRate or not fireRate:IsA("NumberValue") then
 		warn("Cash or tower configuration is missing for " .. player.Name)
 		return
 	end
@@ -41,5 +43,6 @@ requestUpgrade.OnServerEvent:Connect(function(player, tower)
 	cash.Value = cash.Value - upgrade.Cost
 	damage.Value = damage.Value + upgrade.DamageIncrease
 	range.Value = range.Value + upgrade.RangeIncrease
+	fireRate.Value = math.max(0.1, fireRate.Value - (upgrade.FireRateIncrease or 0))
 	tower:SetAttribute("UpgradeLevel", level + 1)
 end)
