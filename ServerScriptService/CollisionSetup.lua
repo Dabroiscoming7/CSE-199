@@ -3,12 +3,14 @@ local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 
 local enemiesFolder = workspace:WaitForChild("Enemies")
-local towersFolder = workspace:WaitForChild("Towers")
+local towersFolder = workspace:WaitForChild("PlacedTowers")
 
 PhysicsService:RegisterCollisionGroup("Players")
 PhysicsService:RegisterCollisionGroup("Enemies")
+PhysicsService:RegisterCollisionGroup("Towers")
 PhysicsService:CollisionGroupSetCollidable("Players", "Enemies", false)
 PhysicsService:CollisionGroupSetCollidable("Enemies", "Enemies", false)
+PhysicsService:CollisionGroupSetCollidable("Players", "Towers", false)
 
 local function setGroup(model, group)
 	for _, d in ipairs(model:GetDescendants()) do
