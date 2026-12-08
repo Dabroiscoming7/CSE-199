@@ -20,6 +20,20 @@ local ghost = nil
 local heightOffset = 0
 local lastPosition = nil
 
+local towerCosts = require(ReplicatedStorage:WaitForChild("TowerCosts"))
+
+-- false = empty slot. true = occupied. Towers go here (will be changed later)
+local slotTowers = { "BasicTower", "SniperTower", false, false, false}
+local slotButtons = {}
+
+local function refreshHotbar()
+	for i, slot in ipairs(slotButtons) do
+		local active = selectedName ~= nil and slotTowers[i] == selectedName
+		slot.stroke.Color = active and Color3.fromRGB(255, 220, 80) or Color3.fromRGB(90, 90, 90)
+		slot.stroke.Thickness = active and 4 or 2
+	end
+end
+
 local function clearSelection()
 	if ghost then
 		ghost:Destroy()
@@ -28,6 +42,7 @@ local function clearSelection()
 	selectedName = nil
 	lastPosition = nil
 	mouse.TargetFilter = nil
+	refreshHotbar()
 end
 
 local function selectTower(name)
@@ -54,6 +69,7 @@ local function selectTower(name)
 	local boxCFrame, boxSize = ghost:GetBoundingBox()
 	local bottomY = boxCFrame.Position.Y - boxSize.Y / 2
 	heightOffset = ghost:GetPivot().Position.Y - bottomY
+	refreshHotbar()
 end
 
 local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
@@ -157,6 +173,67 @@ upgradeButton.MouseButton1Click:Connect(function()
 end)
 
 closeButton.MouseButton1Click:Connect(closePanel)
+
+local hotbarGui = Instance.new("ScreenGui")
+hotbarGui.Name = "TowerHotbar"
+hotbarGui.ResetOnSpawn = false
+hotbarGui.Parent = playerGui
+
+local bar = Instance.new("Frame")
+bar.Name = "Bar"
+bar.AnchorPoint = Vector2.new(0.5, 1)
+bar.Position = UDim2.new(0.5, 0, 1, -20)
+bar.Size = UDim2.fromOffset(5 * 80 + 4 * 10, 80)
+bar.BackgroundTransparency = 1
+bar.Parent = hotbarGui
+
+local layout = Instance.new("UIListLayout")
+layout.FillDirection = Enum.FillDirection.Horizontal
+layout.Padding = UDim.new(0, 10)
+layout.Parent = bar
+
+for i = 1, 5 do
+	local towerName = slotTowers[i]
+	
+	local button = Instance.new("TextButton")
+	button.Name = "Slot" .. i
+	button.LayoutOrder = i 
+	button.Size = UDim2.fromOffset(80, 80)
+	button.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+	button.BackgroundTransparency = towerName and 0.2 or 0.6
+	button.AutoButtonColor = towerName ~= false
+	button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	button.TextScaled = true
+	button.Parent = bar
+	
+	if towerName then
+		local displayName = (string.gsub(towerName, "Tower$", ""))
+		button.Text = i .. "\n" .. displayName .. "\n" .. (towerCosts[towerName] or "?")
+	else
+		button.Text = tostring(i)
+	end
+	
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = button
+	
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Color = Color3.fromRGB(90, 90, 90)
+	stroke.Parent = button
+	
+	slotButtons[i] = { button = button, stroke = stroke }
+	
+	button.MouseButton1Click:Connect(function()
+		if not towerName then return end
+		closePanel()
+		if selectedName == towerName then
+			clearSelection()
+		else
+			selectTower(towerName)
+		end
+	end)
+end
 
 RunService.RenderStepped:Connect(function()
 	if ghost and mouse.Hit then
