@@ -34,6 +34,10 @@ local waves = {
 		{ enemy = "BasicBoss", count = 1, delay = 1},
 		{ enemy = "SlowEnemy", count = 10, delay = 3},
 	},
+	{
+		{ enemy = "BasicEnemy", count = 8, delay = 0.1},
+		{ enemy = "BasicBoss", count = 2, delay = 1},
+	}
 }
 
 local function spawnEnemy(name)
