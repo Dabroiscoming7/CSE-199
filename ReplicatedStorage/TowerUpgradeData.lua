@@ -47,4 +47,31 @@ return {
 			RangeIncrease = 10,
 		},
 	},
+	
+	InfantryTower = {
+		[1] = {
+			Cost = 300,
+			DamageIncrease = 0,
+			RangeIncrease = 4,
+			FireRateIncrease = 0.1,
+		},
+		[2] = {
+			Cost = 750,
+			DamageIncrease = 2,
+			RangeIncrease = 2,
+			FireRateIncrease = 0,
+		},
+		[3] = {
+			Cost = 1250,
+			DamageIncrease = 2,
+			RangeIncrease = 6,
+			FireRateIncrease = 0.1,
+		},
+		[4] = {
+			Cost = 2000,
+			DamageIncrease = 10,
+			RangeIncrease = 10,
+			FireRateIncrease = -0.5,
+		},
+	},
 }
