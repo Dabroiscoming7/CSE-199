@@ -15,10 +15,24 @@ local waves = {
 		{ enemy = "BasicEnemy", count = 8, delay = 0.9},
 	},
 	{
-		{ enemy = "FastEnemy", count = 10, delay = 0.5},
+		{ enemy = "FastEnemy", count = 8, delay = 0.5},
 	},
 	{
-		{ enemy = "SlowEnemy", count = 10, delay = 0.7},
+		{ enemy = "BasicEnemy", count = 5, delay = 0.5},
+		{ enemy = "SlowEnemy", count = 5, delay = 0.75},
+	},
+	{
+		{ enemy = "SlowEnemy", count = 5, delay = 0.5},
+		{ enemy = "BasicEnemy", count = 5, delay = 0.5},
+		{ enemy = "FastEnemy", count = 5, delay = 0.5},
+	},
+	{
+		{ enemy = "ToughEnemy", count = 10, delay = 1},
+	},
+	{
+		{ enemy = "ToughEnemy", count = 6, delay = 0.45},
+		{ enemy = "BasicBoss", count = 1, delay = 1},
+		{ enemy = "SlowEnemy", count = 10, delay = 3},
 	},
 }
 
