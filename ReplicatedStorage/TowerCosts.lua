@@ -2,5 +2,5 @@
 return {
 	BasicTower = 100,
 	SniperTower = 250,
-	InfantryTower = 125,
+	InfantryTower = 475,
 }
