@@ -1,5 +1,6 @@
 -- @ScriptType: Script
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local towerCosts = require(ReplicatedStorage:WaitForChild("TowerCosts"))
 local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
 
 local requestPlaceTower = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestPlaceTower")
@@ -69,9 +70,18 @@ requestPlaceTower.OnServerEvent:Connect(function(player, towerName, position)
 	if type(towerName) ~= "string" or typeof(position) ~= "Vector3" then return end
 	
 	local template = towerTemplates:FindFirstChild(towerName)
-	if not template then return end
+	local cost = towerCosts[towerName]
+	if not template or not cost then return end
 	
 	if not isValid(player, position) then return end
+	
+	local leaderstats = player:FindFirstChild("leaderstats")
+	local cash = leaderstats and leaderstats:FindFirstChild("Cash")
+	if not cash or not cash:IsA("IntValue") or cash.Value < cost then
+		return -- Can't afford it 
+	end
+	
+	cash.Value = cash.Value - cost
 	
 	local tower = template:Clone()
 	tower:SetAttribute("OwnerUserId", player.UserId)
