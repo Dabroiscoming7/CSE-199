@@ -21,6 +21,39 @@ local ghost = nil
 local heightOffset = 0
 local lastPosition = nil
 
+local rangeCircle = nil
+
+local function hideRange()
+	if rangeCircle then
+		rangeCircle:Destroy()
+		rangeCircle = nil
+	end
+end
+
+local function showRange(radius)
+	hideRange()
+	rangeCircle = Instance.new("Part")
+	rangeCircle.Name = "RangeCircle"
+	rangeCircle.Shape = Enum.PartType.Cylinder
+	rangeCircle.Size = Vector3.new(0.2, radius * 2, radius * 2)
+	rangeCircle.Anchored = true
+	rangeCircle.CanCollide = false
+	rangeCircle.CanQuery = false
+	rangeCircle.CanTouch = false
+	rangeCircle.CastShadow = false
+	rangeCircle.Material = Enum.Material.SmoothPlastic
+	rangeCircle.Color = Color3.fromRGB(0, 200, 225)
+	rangeCircle.Transparency = 0.6
+	rangeCircle.Parent = workspace
+end
+
+local function moveRange(groundPosition)
+	if rangeCircle then
+		rangeCircle.CFrame = CFrame.new(groundPosition + Vector3.new(0, 0.1, 0)) 
+			* CFrame.Angles(0, 0, math.rad(90))
+	end
+end
+
 local towerCosts = require(ReplicatedStorage:WaitForChild("TowerCosts"))
 
 -- false = empty slot. true = occupied. Towers go here (will be changed later)
@@ -43,6 +76,7 @@ local function clearSelection()
 	selectedName = nil
 	lastPosition = nil
 	mouse.TargetFilter = nil
+	hideRange()
 	refreshHotbar()
 end
 
@@ -70,6 +104,11 @@ local function selectTower(name)
 	local boxCFrame, boxSize = ghost:GetBoundingBox()
 	local bottomY = boxCFrame.Position.Y - boxSize.Y / 2
 	heightOffset = ghost:GetPivot().Position.Y - bottomY
+	local templateConfig = template:FindFirstChild("Configuration")
+	local templateRange = templateConfig and templateConfig:FindFirstChild("Range")
+	if templateRange then
+		showRange(templateRange.Value)
+	end
 	refreshHotbar()
 end
 
@@ -89,6 +128,7 @@ local selectedTower = nil
 local connections = {}
 
 local function closePanel()
+	hideRange()
 	for _, connection in ipairs(connections) do
 		connection:Disconnect()
 	end
@@ -111,6 +151,10 @@ local function updatePanel()
 		closePanel()
 		return
 	end
+	if rangeCircle then
+		rangeCircle.Size = Vector3.new(0.2, range.Value * 2, range.Value * 2)
+	end
+
 	
 	local upgrade = towerUpgrades[selectedTower.Name][level]
 	local nextText = "Maximum level"
@@ -153,6 +197,10 @@ local function selectPlacedTower()
 	
 	selectedTower = tower
 	panel.Visible = true
+	local boxCFrame, boxSize = tower:GetBoundingBox()
+	local pivotPosition = tower:GetPivot().Position
+	showRange(range.Value)
+	moveRange(Vector3.new(pivotPosition.X, boxCFrame.Position.Y - boxSize.Y / 2, pivotPosition.Z))
 	
 	table.insert(connections, tower:GetAttributeChangedSignal("UpgradeLevel"):Connect(updatePanel))
 	table.insert(connections, damage:GetPropertyChangedSignal("Value"):Connect(updatePanel))
@@ -240,6 +288,7 @@ RunService.RenderStepped:Connect(function()
 	if ghost and mouse.Hit then
 		lastPosition = mouse.Hit.Position + Vector3.new(0, heightOffset, 0)
 		ghost:PivotTo(CFrame.new(lastPosition))
+		moveRange(mouse.Hit.Position)
 	end
 end)
 
