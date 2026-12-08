@@ -19,11 +19,18 @@ local function moveEnemy(enemy)
 		local waypoint = waypoints:WaitForChild(tostring(i))
 		local root = enemy:WaitForChild("HumanoidRootPart")
 		
-		humanoid:MoveTo(waypoint.Position)
+		local isLast = i == #waypoints:GetChildren()
+		local arriveDistance = isLast and 3 or 2
+		local startTime = os.clock()
+		
 		while enemy.Parent and humanoid.Health > 0
 			and (Vector3.new(root.Position.X, 0, root.Position.Z)
-				- Vector3.new(waypoint.Position.X, 0, waypoint.Position.Z)).Magnitude > 2 do
-			task.wait()
+				- Vector3.new(waypoint.Position.X, 0, waypoint.Position.Z)).Magnitude > arriveDistance do
+			humanoid:MoveTo(waypoint.Position)
+			if os.clock() - startTime > 60 then
+				break -- If stuck skip to next waypoint
+			end
+			task.wait(0.1)
 		end
 	end
 	
