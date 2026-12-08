@@ -13,7 +13,7 @@ local function setupCash(player)
 	if not cash then 
 		cash = Instance.new("IntValue")
 		cash.Name = "Cash"
-		cash.Value = 0
+		cash.Value = 300
 		cash.Parent = leaderstats
 	elseif not cash:IsA("IntValue") then
 		warn(player.name .. "'s Cash must be a IntValue")
