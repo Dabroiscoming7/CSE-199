@@ -1,6 +1,7 @@
 -- @ScriptType: Script
 local waypoints = workspace:WaitForChild("Waypoints")
 local enemiesFolder = workspace:WaitForChild("Enemies")
+local baseHealth = game:GetService("ReplicatedStorage"):WaitForChild("BaseHealth")
 local movingEnemies = {}
 
 local function moveEnemy(enemy)
@@ -35,6 +36,10 @@ local function moveEnemy(enemy)
 	end
 	
 	if enemy.Parent then
+		if humanoid.Health > 0 then
+			local damage = enemy:GetAttribute("BaseDamage") or 1
+			baseHealth.Value = math.max(0, baseHealth.Value - damage)
+		end
 		enemy:Destroy()
 	end
 end
