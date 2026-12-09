@@ -56,6 +56,48 @@ local waves = {
 	{
 		{ enemy = "ToughBrute", count = 1, delay = 1},
 	},
+	{
+		{ enemy = "BasicBoss", count = 5, delay = 0.5, pause = 3},
+		{ enemy = "ToughEnemy", count = 10, delay = 0.1},
+		{ enemy = "ToughBrute", count = 1, delay = 0},
+	},
+	{
+		{ enemy = "ElectricEnemy", count = 10, delay = 0.15},
+		{ enemy = "ToughBrute", count = 1, delay = 0.1},
+		{ enemy = "BasicBoss", count = 5, delay = 0.25},
+	},
+	{
+		{ enemy = "ToughBrute", count = 2, delay = 2.5},
+	},
+	{
+		{ enemy = "ToughEnemy", count = 100, delay = 0.2},
+	},
+	{
+		{ enemy = "ToughEnemy", count = 10, delay = 0.1},
+		{ enemy = "ToughBrute", count = 1, delay = 0.1},
+		{ enemy = "BasicBoss", count = 10, delay = 0.1},
+	},
+	{
+		{ enemy = "ElectricBoss", count = 1, delay = 0},
+	},
+	{
+		{ enemy = "ToughBrute", count = 1, delay = 0.1},
+		{ enemy = "ElectricEnemy", count = 10, delay = 0.3},
+		{ enemy = "ElectricBoss", count = 1, delay = 0.1},
+	},
+	{
+		{ enemy = "MegaEnemy", count = 3, delay = 3},
+	},
+	{
+		{ enemy = "ToughBrute", count = 10, delay = 0.25},
+	},
+	{
+		{ enemy = "MegaEnemy", count = 2, delay = 0.3},
+	},
+	{
+		{ enemy = "GuardEnemy", count = 2, delay = 5, pause = 10},
+		{ enemy = "ElectricKing", count = 1, delay = 0}
+	},
 }
 
 local function spawnEnemy(name)
@@ -72,6 +114,23 @@ local function spawnEnemy(name)
 	enemy:WaitForChild("HumanoidRootPart"):SetNetworkOwner(nil)
 	
 	local humanoid = enemy:WaitForChild("Humanoid")
+	local animator = humanoid:FindFirstChild("Animator")
+	if not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = humanoid
+	end
+	
+	local walk = Instance.new("Animation")
+	if humanoid.RigType == Enum.HumanoidRigType.R6 then
+		walk.AnimationId = "rbxassetid://180426354"
+	else
+		walk.AnimationId = "rbxassetid://180426354"
+	end
+	
+	local track = animator:LoadAnimation(walk)
+	track.Looped = true
+	track:Play()
+	
 	humanoid.DisplayName = " "
 	humanoid.NameDisplayDistance = 0
 	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOn
