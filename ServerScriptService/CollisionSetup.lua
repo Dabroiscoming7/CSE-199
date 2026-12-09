@@ -11,6 +11,8 @@ PhysicsService:RegisterCollisionGroup("Towers")
 PhysicsService:CollisionGroupSetCollidable("Players", "Enemies", false)
 PhysicsService:CollisionGroupSetCollidable("Enemies", "Enemies", false)
 PhysicsService:CollisionGroupSetCollidable("Players", "Towers", false)
+PhysicsService:CollisionGroupSetCollidable("Towers", "Towers", false)
+PhysicsService:CollisionGroupSetCollidable("Enemies", "Towers", false)
 
 local function setGroup(model, group)
 	for _, d in ipairs(model:GetDescendants()) do
