@@ -2,6 +2,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local towerCosts = require(ReplicatedStorage:WaitForChild("TowerCosts"))
 local towerUpgrades = require(ReplicatedStorage:WaitForChild("TowerUpgradeData"))
+local gameOver = ReplicatedStorage:WaitForChild("GameOver")
 
 local requestPlaceTower = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestPlaceTower")
 local towerTemplates = ReplicatedStorage:WaitForChild("Towers")
@@ -67,6 +68,10 @@ local function isValid(player, position)
 end
 
 requestPlaceTower.OnServerEvent:Connect(function(player, towerName, position)
+	if gameOver.Value then
+		return
+	end
+	
 	if type(towerName) ~= "string" or typeof(position) ~= "Vector3" then return end
 	
 	local template = towerTemplates:FindFirstChild(towerName)
