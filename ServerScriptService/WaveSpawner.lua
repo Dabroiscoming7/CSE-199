@@ -37,7 +37,25 @@ local waves = {
 	{
 		{ enemy = "BasicEnemy", count = 8, delay = 0.1},
 		{ enemy = "BasicBoss", count = 2, delay = 1},
-	}
+	},
+	{
+		{ enemy = "RustedEnemy", count = 10, delay = 0.1},
+	},
+	{
+		{ enemy = "ElectricEnemy", count = 8, delay = 0.8},
+	},
+	{
+		{ enemy = "ElectricEnemy", count = 10, delay = 0.6},
+		{ enemy = "BasicBoss", count = 1, delay = 1},
+	},
+	{
+		{ enemy = "RustedEnemy", count = 10, delay = 0.35},
+		{ enemy = "ToughEnemy", count = 10, delay = 0.1, pause = 5},
+		{ enemy = "BasicBoss", count = 1, delay = 0.2},
+	},
+	{
+		{ enemy = "ToughBrute", count = 1, delay = 1},
+	},
 }
 
 local function spawnEnemy(name)
@@ -54,6 +72,10 @@ local function spawnEnemy(name)
 	enemy:WaitForChild("HumanoidRootPart"):SetNetworkOwner(nil)
 	
 	local humanoid = enemy:WaitForChild("Humanoid")
+	humanoid.DisplayName = " "
+	humanoid.NameDisplayDistance = 0
+	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOn
+	humanoid.HealthDisplayDistance = 100
 	humanoid.Died:Connect(function()
 		task.wait(0.5)
 		enemy:Destroy()
