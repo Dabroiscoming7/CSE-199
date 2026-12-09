@@ -84,7 +84,14 @@ requestPlaceTower.OnServerEvent:Connect(function(player, towerName, position)
 	cash.Value = cash.Value - cost
 	
 	local tower = template:Clone()
-	tower:SetAttribute("OwnerUserId", player.UserId)
+	for _, d in ipairs(tower:GetDescendants()) do
+		if d:IsA("Humanoid") then
+			d.DisplayName = " "
+			d.NameDisplayDistance = 0
+			d.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+		end
+	end
+
 	
 	if towerUpgrades[towerName] then
 		tower:SetAttribute("UpgradeLevel", 1)
