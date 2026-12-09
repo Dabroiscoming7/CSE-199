@@ -14,6 +14,7 @@ local hotkeys = {
 	[Enum.KeyCode.One] = "BasicTower",
 	[Enum.KeyCode.Two] = "SniperTower",
 	[Enum.KeyCode.Three] = "InfantryTower",
+	[Enum.KeyCode.Four] = "OfficerTower",
 }
 
 local selectedName = nil
@@ -57,7 +58,7 @@ end
 local towerCosts = require(ReplicatedStorage:WaitForChild("TowerCosts"))
 
 -- false = empty slot. true = occupied. Towers go here (will be changed later)
-local slotTowers = { "BasicTower", "SniperTower", "InfantryTower", false, false}
+local slotTowers = { "BasicTower", "SniperTower", "InfantryTower", "OfficerTower", false}
 local slotButtons = {}
 
 local function refreshHotbar()
