@@ -95,8 +95,10 @@ local waves = {
 		{ enemy = "MegaEnemy", count = 2, delay = 0.3},
 	},
 	{
-		{ enemy = "GuardEnemy", count = 2, delay = 5, pause = 10},
-		{ enemy = "ElectricKing", count = 1, delay = 0}
+		{ enemy = "GuardEnemy", count = 4, delay = 3, pause = 5},
+		{ enemy = "ElectricKing", count = 1, delay = 0, pause = 2},
+		{ enemy = "ElectricEnemy", count = 20, delay = 0.2, pause = 2},
+		{ enemy = "MegaEnemy", count = 3, delay = 1},
 	},
 }
 
