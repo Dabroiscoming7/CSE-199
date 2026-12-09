@@ -1,6 +1,7 @@
 -- @ScriptType: ModuleScript
 return {
-	BasicTower = 100,
-	SniperTower = 250,
-	InfantryTower = 500,
+	BasicTower = 90,
+	SniperTower = 245,
+	InfantryTower = 515,
+	OfficerTower = 215,
 }
