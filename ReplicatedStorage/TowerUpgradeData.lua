@@ -3,7 +3,7 @@ return {
 	BasicTower = {
 		[1] = {
 			Cost = 150,
-			DamageIncrease = 2,
+			DamageIncrease = 3,
 			RangeIncrease = 2,
 		},
 		[2] = {
@@ -13,15 +13,15 @@ return {
 		},
 		[3] = {
 			Cost = 475,
-			DamageIncrease = 5,
+			DamageIncrease = 6,
 			RangeIncrease = 2,
-			FireRateIncrease = 0.1,
+			FireRateIncrease = 0,
 		},
 		[4] = {
 			Cost = 1250,
-			DamageIncrease = 10,
-			RangeIncrease = 7,
-			FireRateIncrease = 0.2,
+			DamageIncrease = 12,
+			RangeIncrease = 5,
+			FireRateIncrease = 0.1,
 		},
 	},
 	
@@ -42,10 +42,10 @@ return {
 			RangeIncrease = 0,
 		},
 		[4] = {
-			Cost = 3000,
-			DamageIncrease = 125,
+			Cost = 3500,
+			DamageIncrease = 150,
 			RangeIncrease = 5,
-			FireRateIncrease = 0.5,
+			FireRateIncrease = 0,
 		},
 	},
 	
@@ -69,10 +69,37 @@ return {
 			FireRateIncrease = 0.1,
 		},
 		[4] = {
-			Cost = 2250,
-			DamageIncrease = 13,
+			Cost = 4250,
+			DamageIncrease = 23,
 			RangeIncrease = 2,
-			FireRateIncrease = -0.4,
+			FireRateIncrease = -0.2,
+		},
+	},
+	
+	OfficerTower = {
+		[1] = {
+			Cost = 125,
+			DamageIncrease = 1,
+			RangeIncrease = 0,
+			FireRateIncrease = 0.15,
+		},
+		[2] = {
+			Cost = 400,
+			DamageIncrease = 4,
+			RangeIncrease = 0,
+			FireRateIncrease = 0.3,
+		},
+		[3] = {
+			Cost = 750,
+			DamageIncrease =20,
+			RangeIncrease = 0,
+			FireRateIncrease = 0,
+		},
+		[4] = {
+			Cost = 2500,
+			DamageIncrease = -8,
+			RangeIncrease = 0,
+			FireRateIncrease = 0.45,
 		},
 	},
 }
